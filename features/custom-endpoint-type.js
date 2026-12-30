@@ -921,6 +921,8 @@ async function wrapNonStreamingResponse(response, endpointType) {
 const previousFetch = window.fetch;
 
 async function interceptedFetch(input, init) {
+    // Image requests carry their own endpoint and body format.
+    if (init?.[Symbol.for('enhancements.rawRequest')]) return previousFetch(input, init);
     const url = typeof input === 'string' ? input : input?.url || '';
 
     // Only touch /generate for the custom chat-completion source
